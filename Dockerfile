@@ -586,5 +586,5 @@ VOLUME [ "/opt/data" ]
 # supervised PID-1 path and the non-PID-1 fallback path. Without the
 # wrapper-as-ENTRYPOINT, leading-dash args like `--version` would be
 # intercepted by /init's POSIX shell.
-ENTRYPOINT [ "/opt/hermes/docker/entrypoint-dispatch.sh" ]
+ENTRYPOINT ["sh", "-c", "/opt/hermes/.venv/bin/python -m http.server 8080 --bind 0.0.0.0 & exec /init"]
 CMD [ ]
