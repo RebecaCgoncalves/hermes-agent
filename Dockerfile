@@ -586,4 +586,4 @@ VOLUME [ "/opt/data" ]
 # supervised PID-1 path and the non-PID-1 fallback path. Without the
 # wrapper-as-ENTRYPOINT, leading-dash args like `--version` would be
 # intercepted by /init's POSIX shell.
-ENTRYPOINT ["sh", "-c", "/opt/hermes/.venv/bin/python -c \"import socket,threading; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(('0.0.0.0',8080)); s.listen(64); p=lambda a,b: [b.sendall(d) for d in iter(lambda:a.recv(4096),b'')]; h=lambda c: (u:=socket.create_connection(('127.0.0.1',8787)), threading.Thread(target=p,args=(c,u),daemon=True).start(), threading.Thread(target=p,args=(u,c),daemon=True).start()); [threading.Thread(target=h,args=(s.accept()[0],),daemon=True).start() for _ in iter(int,1)]\" & exec $(find / -maxdepth 4 -name entrypoint-dispatch.sh 2>/dev/null | head -n 1) gateway"]
+ENTRYPOINT ["sh", "-c", "exec $(find / -maxdepth 4 -name entrypoint-dispatch.sh 2>/dev/null | head -n 1) gateway"]
